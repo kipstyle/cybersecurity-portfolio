@@ -8,13 +8,25 @@ L'architecture repose sur une approche de **défense en profondeur** : double ac
 
 ---
 
-## 🗺️ Vue d'ensemble
+## 📄 Documents d'architecture
 
-> Le schéma détaillé (5 onglets) est disponible dans [`architecture-collapsed-core-datacenter.drawio`](architecture-collapsed-core-datacenter.drawio) et exporté dans [`docs/`](docs/).
+Le schéma d'architecture est fourni en 5 vues, consultables directement ci-dessous, et en un seul PDF regroupant l'ensemble.
+
+| Vue | Contenu | Document |
+|---|---|---|
+| 1. Topologie globale & Data Center | Vue d'ensemble, couches, DMZ et légende des interconnexions | [Topologie Globale & Data Center](docs/Topologie%20Globale%20%26%20Data%20Center.png) |
+| 2. Détail WAN-Transit & NGFW-DMZ | Arrivées opérateurs, switches de transit, cluster NGFW, DMZ, matrice des interfaces | [Détail WAN-Transit & NGFW-DMZ](docs/D%C3%A9tail%20WAN-Transit%20%26%20NGFW-DMZ.png) |
+| 3. Détail Core-ESXi & Access | Collapsed Core, VM du cluster ESXi, Port-Channels de la couche d'accès | [Détail Core-ESXi & Access](docs/D%C3%A9tail%20Core-ESXi%20%26%20Access.png) |
+| 4. Sécurité Defense-in-Depth & VLAN | Contrôles de sécurité par couche et plan VLAN complet | [Sécurité Defense-in-Depth & VLAN](docs/S%C3%A9curit%C3%A9%20Defense-in-Depth%20%26%20VLAN.png) |
+| 5. Connectivité hybride M365 | Parcours des flux vers Microsoft 365 | [Connectivité Hybride M365](docs/Connectivit%C3%A9%20Hybride%20M365.png) |
+
+📕 **Document complet (PDF, 5 pages)** : [Architecture_CollapsedCore_DataCenter_v3.drawio.pdf](Architecture_CollapsedCore_DataCenter_v3.drawio.pdf)
 
 ---
 
 ## 🏗️ Couches de l'architecture
+
+> 🔎 Voir : [Topologie globale](docs/Topologie%20Globale%20%26%20Data%20Center.png) · [Détail WAN / NGFW / DMZ](docs/D%C3%A9tail%20WAN-Transit%20%26%20NGFW-DMZ.png) · [Détail Core / ESXi / Access](docs/D%C3%A9tail%20Core-ESXi%20%26%20Access.png)
 
 | Couche | Équipements | Rôle & haute disponibilité |
 |---|---|---|
@@ -37,6 +49,8 @@ L'architecture repose sur une approche de **défense en profondeur** : double ac
 
 ## 🔢 Plan d'adressage VLAN
 
+> 🔎 Voir : [Sécurité Defense-in-Depth & VLAN](docs/S%C3%A9curit%C3%A9%20Defense-in-Depth%20%26%20VLAN.png)
+
 | VLAN | Nom | Réseau | Passerelle | Remarques |
 |---|---|---|---|---|
 | 10 | Users | 192.168.10.0/24 | HSRP .254 (CORE-01 actif) | Postes utilisateurs |
@@ -57,6 +71,8 @@ La répartition des rôles HSRP entre les deux Core (VLAN 10, 20, 50 sur CORE-01
 ---
 
 ## 🖥️ Services virtualisés (cluster ESXi)
+
+> 🔎 Voir : [Détail Core-ESXi & Access](docs/D%C3%A9tail%20Core-ESXi%20%26%20Access.png)
 
 | VM | Fonction | VLAN | Adresse |
 |---|---|---|---|
@@ -86,6 +102,8 @@ L'architecture est pensée pour répondre aux trois besoins d'un NOC : voir, int
 ---
 
 ## 🛡️ Sécurité en profondeur — détail des mécanismes
+
+> 🔎 Voir : [Sécurité Defense-in-Depth & VLAN](docs/S%C3%A9curit%C3%A9%20Defense-in-Depth%20%26%20VLAN.png)
 
 Chaque mécanisme est présenté selon trois points : **principe**, **menace couverte** et **mise en œuvre** dans cette architecture.
 
@@ -266,6 +284,8 @@ Chaque mécanisme est présenté selon trois points : **principe**, **menace cou
 
 ## ☁️ Connectivité hybride Microsoft 365
 
+> 🔎 Voir : [Connectivité Hybride M365](docs/Connectivit%C3%A9%20Hybride%20M365.png)
+
 Parcours d'un flux utilisateur vers Microsoft 365 :
 
 1. **DNS & authentification** : les postes interrogent les VM AD / DNS / DHCP (VLAN 50) via le Collapsed Core. Les requêtes DNS externes traversent le NGFW avec DNS Filtering.
@@ -291,23 +311,13 @@ Parcours d'un flux utilisateur vers Microsoft 365 :
 ## 📂 Structure du dossier
 
 ```text
-lab-03-architecture-reseau-securisee/
+lab-03/
 ├── README.md
-├── architecture-collapsed-core-datacenter.drawio
+├── Architecture_CollapsedCore_DataCenter_v3.drawio.pdf
 └── docs/
-    ├── 1-topologie-globale.png
-    ├── 2-detail-wan-ngfw-dmz.png
-    ├── 3-detail-core-esxi-access.png
-    ├── 4-securite-defense-in-depth-vlan.png
-    └── 5-connectivite-hybride-m365.png
+    ├── Topologie Globale & Data Center.png
+    ├── Détail WAN-Transit & NGFW-DMZ.png
+    ├── Détail Core-ESXi & Access.png
+    ├── Sécurité Defense-in-Depth & VLAN.png
+    └── Connectivité Hybride M365.png
 ```
-
-### Contenu du fichier draw.io
-
-| Onglet | Contenu |
-|---|---|
-| 1. Topologie globale & Data Center | Vue d'ensemble, couches et légende des interconnexions |
-| 2. Détail WAN-Transit & NGFW-DMZ | Arrivées opérateurs, cluster NGFW, DMZ |
-| 3. Détail Core-ESXi & Access | Collapsed Core, VM ESXi, Port-Channels de la couche d'accès |
-| 4. Sécurité Defense-in-Depth & VLAN | Contrôles par couche et plan VLAN complet |
-| 5. Connectivité hybride M365 | Parcours des flux vers Microsoft 365 |
