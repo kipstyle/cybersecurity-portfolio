@@ -22,7 +22,7 @@ Utilisateur --(OIDC, mot de passe)--> Keycloak --(JWT + realm_access.roles)--> A
 | `assign_users.py` | Réaffecte les utilisateurs aux groupes (mobilité) |
 | `app.py` | API protégée `GET/POST /api/<ressource>` (GET = `r`, POST = `rw`) |
 | `audit.py` | Rapport d'audit : rôles effectifs, comptes orphelins/désactivés, conflits SoD |
-| `docs/Rapport_TP17_RBAC_Keycloak.odt` | Rapport complet avec captures d'écran |
+| `docs/Rapport_TP_RBAC_Keycloak.pdf` | Rapport complet avec captures d'écran |
 
 ## Prérequis
 
