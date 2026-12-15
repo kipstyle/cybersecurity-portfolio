@@ -10,53 +10,6 @@ L'architecture repose sur une approche de **défense en profondeur** : double ac
 
 ## 🗺️ Vue d'ensemble
 
-```mermaid
-flowchart TB
-    subgraph WAN["1. WAN & Transit"]
-        ISP1(("ISP 1")) --- CPE1["CPE-01"]
-        ISP2(("ISP 2")) --- CPE2["CPE-02"]
-        CPE1 --- WSW1["WAN-SW-01"]
-        CPE2 --- WSW2["WAN-SW-02"]
-        WSW1 <-->|"MLAG peer-link"| WSW2
-    end
-
-    subgraph EDGE["2. Security Edge (NGFW HA)"]
-        FW1["FW-01 (actif)"] <-->|"HA sync + heartbeat"| FW2["FW-02 (passif)"]
-    end
-
-    subgraph CORE["3. Collapsed Core (SVL / vPC)"]
-        CORE1["CORE-01"] <-->|"Peer-link 2x40G"| CORE2["CORE-02"]
-    end
-
-    subgraph ACC["4. Access Layer"]
-        ACC1["SW-ACC-01..04"]
-    end
-
-    subgraph DC["Data Center ESXi"]
-        ESX["ESXi-01 / ESXi-02"]
-    end
-
-    subgraph DMZ["DMZ isolée (VLAN 100)"]
-        DSW["DMZ-SW-01/02 (MLAG)"] --- RP["Reverse Proxy / WAF"]
-        DSW --- WEB["Serveur Web public"]
-    end
-
-    WSW1 --- FW1
-    WSW1 --- FW2
-    WSW2 --- FW1
-    WSW2 --- FW2
-    FW1 --- CORE1
-    FW1 --- CORE2
-    FW2 --- CORE1
-    FW2 --- CORE2
-    CORE1 --- ACC1
-    CORE2 --- ACC1
-    CORE1 --- ESX
-    CORE2 --- ESX
-    FW1 --- DSW
-    FW2 --- DSW
-```
-
 > Le schéma détaillé (5 onglets) est disponible dans [`architecture-collapsed-core-datacenter.drawio`](architecture-collapsed-core-datacenter.drawio) et exporté dans [`docs/`](docs/).
 
 ---
