@@ -1,0 +1,37 @@
+{
+  "base_role": "employe",
+  "root_dir": "/srv/entreprise",
+  "resources": {
+    "public":     "Portail et documents internes",
+    "rh":         "Dossiers du personnel",
+    "compta":     "Factures et paiements",
+    "commercial": "Clients et devis",
+    "it":         "Documentation et configurations serveurs",
+    "audit":      "Rapports et journaux d'audit"
+  },
+  "roles": {
+    "employe":     {"desc": "Socle commun",              "perms": {"public": "r"}, "sudo": []},
+    "rh":          {"desc": "Gestionnaire RH",           "perms": {"rh": "rw"}, "sudo": []},
+    "comptable":   {"desc": "Saisie comptable",          "perms": {"compta": "rw"}, "sudo": []},
+    "resp_compta": {"desc": "Validation des paiements",  "perms": {"compta": "r"}, "sudo": []},
+    "commercial":  {"desc": "Agent commercial",          "perms": {"commercial": "rw"}, "sudo": []},
+    "admin_it":    {"desc": "Administrateur systeme",    "perms": {"it": "rw"},
+                    "sudo": ["/usr/bin/systemctl restart nginx", "/usr/bin/systemctl status *"]},
+    "auditeur":    {"desc": "Auditeur (lecture seule)",  "perms": {"audit": "rw", "rh": "r", "compta": "r", "commercial": "r", "it": "r"}, "sudo": []}
+  },
+  "functions": {
+    "Employe":              [],
+    "Gestionnaire RH":      ["rh"],
+    "Comptable":            ["comptable"],
+    "Responsable comptable":["resp_compta"],
+    "Commercial":           ["commercial"],
+    "Administrateur IT":    ["admin_it"],
+    "Auditeur":             ["auditeur"]
+  },
+  "sod_conflicts": [
+    ["comptable", "resp_compta", "Saisir et valider un paiement"],
+    ["admin_it", "auditeur", "Administrer et auditer le meme systeme"],
+    ["rh", "admin_it", "Gerer le personnel et les comptes techniques"],
+    ["comptable", "admin_it", "Acces financier et droits techniques"]
+  ]
+}

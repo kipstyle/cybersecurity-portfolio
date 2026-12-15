@@ -1,0 +1,23 @@
+{
+  "alice": {
+    "function": "Gestionnaire RH"
+  },
+  "bob": {
+    "function": "Comptable"
+  },
+  "claire": {
+    "function": "Responsable comptable"
+  },
+  "david": {
+    "function": "Commercial"
+  },
+  "charlie": {
+    "function": "Administrateur IT"
+  },
+  "eve": {
+    "function": "Auditeur"
+  },
+  "paul": {
+    "function": "Employe"
+  }
+}
